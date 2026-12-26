@@ -1,0 +1,35 @@
+Patch Console
+=============
+
+This is a new Windows app. It does not use the older WinForms scripts.
+
+What it does
+- Scan this PC, or other computers over WinRM
+- Show missing Microsoft Update or WSUS patches
+- Install the patches you select
+- Keep an activity log while work is running
+- Open the CBS log on demand for the selected computer
+
+Run the published app
+  dist\PatchConsole.exe
+
+The EXE is self-contained. The target PC does not need the .NET SDK.
+Run it as Administrator. Windows will ask for elevation.
+
+Remote computers need:
+- WinRM enabled
+- A DNS name or IP address that this PC can resolve
+- An account that can connect as administrator
+- Windows Update service running
+
+Domain computers usually connect with the account that opened Patch Console.
+If a server rejects that account, Patch Console asks for a user name and password
+for that server. Workgroup servers need a local administrator account.
+
+The app does not reboot the computer. If a patch needs a reboot, the log says so.
+
+Rebuild
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\Publish.ps1
+
+Source
+  src\PatchConsole

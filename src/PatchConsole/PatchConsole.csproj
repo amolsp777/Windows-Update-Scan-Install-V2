@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>PatchConsole</AssemblyName>
+    <RootNamespace>PatchConsole</RootNamespace>
+    <Version>4.0.0</Version>
+    <Product>Patch Console</Product>
+    <Description>Scan and install missing Microsoft updates on this PC or remote computers.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+    <EmbeddedResource Include="Engine\WuEngine.ps1" />
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+</Project>
